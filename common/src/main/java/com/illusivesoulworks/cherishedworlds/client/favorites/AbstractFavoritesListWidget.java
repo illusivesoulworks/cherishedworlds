@@ -16,7 +16,7 @@ import net.minecraft.client.gui.navigation.ScreenRectangle;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import org.jspecify.annotations.NonNull;
@@ -85,12 +85,13 @@ public abstract class AbstractFavoritesListWidget<T extends ObjectSelectionList<
   }
 
   @Override
-  protected void extractWidgetRenderState(@NonNull GuiGraphicsExtractor graphics, int mouseX,
-                                          int mouseY, float a) {
+  protected void extractWidgetRenderState(@NonNull GuiGraphicsExtractor graphics) {
 
     if (this.list == null) {
       return;
     }
+    int mouseX = graphics.mouseX();
+    int mouseY = graphics.mouseY();
     this.isHovered = false;
     boolean hasFocus = false;
     this.setTooltip(null);
@@ -160,13 +161,13 @@ public abstract class AbstractFavoritesListWidget<T extends ObjectSelectionList<
           icon = EMPTY_ICON;
         }
       }
-      graphics.blit(RenderPipelines.GUI_TEXTURED, icon, iconX, iconY, 0, startV, TEXTURE_SIZE,
+      graphics.blit(GuiPipeline.TEXTURED, icon, iconX, iconY, 0, startV, TEXTURE_SIZE,
                     endV - startV, TEXTURE_SIZE, TEXTURE_SIZE);
       boolean isFocused = this.isFocused() && this.focusIndex == i;
 
       if (isFocused) {
         hasFocus = true;
-        graphics.blit(RenderPipelines.GUI_TEXTURED, FOCUSED_OUTLINE, iconX, iconY, 0, startV,
+        graphics.blit(GuiPipeline.TEXTURED, FOCUSED_OUTLINE, iconX, iconY, 0, startV,
                       TEXTURE_SIZE, endV - startV, TEXTURE_SIZE, TEXTURE_SIZE);
 
         if (!this.isHovered) {

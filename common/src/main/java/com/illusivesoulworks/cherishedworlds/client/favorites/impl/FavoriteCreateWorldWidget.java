@@ -13,7 +13,7 @@ import net.minecraft.client.gui.narration.NarrationElementOutput;
 import net.minecraft.client.gui.screens.worldselection.CreateWorldScreen;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.network.chat.contents.TranslatableContents;
@@ -50,8 +50,9 @@ public class FavoriteCreateWorldWidget extends AbstractFavoritesWidget {
   }
 
   @Override
-  protected void extractWidgetRenderState(@NonNull GuiGraphicsExtractor graphics, int mouseX,
-                                          int mouseY, float a) {
+  protected void extractWidgetRenderState(@NonNull GuiGraphicsExtractor graphics) {
+    int mouseX = graphics.mouseX();
+    int mouseY = graphics.mouseY();
     this.isHovered = false;
     boolean isHovered =
         graphics.containsPointInScissor(mouseX, mouseY)
@@ -82,11 +83,11 @@ public class FavoriteCreateWorldWidget extends AbstractFavoritesWidget {
         icon = EMPTY_ICON;
       }
     }
-    graphics.blit(RenderPipelines.GUI_TEXTURED, icon, this.getX(), this.getY(), 0, 0, TEXTURE_SIZE,
+    graphics.blit(GuiPipeline.TEXTURED, icon, this.getX(), this.getY(), 0, 0, TEXTURE_SIZE,
                   TEXTURE_SIZE, TEXTURE_SIZE, TEXTURE_SIZE);
 
     if (this.isFocused()) {
-      graphics.blit(RenderPipelines.GUI_TEXTURED, FOCUSED_OUTLINE, this.getX(), this.getY(), 0, 0,
+      graphics.blit(GuiPipeline.TEXTURED, FOCUSED_OUTLINE, this.getX(), this.getY(), 0, 0,
                     TEXTURE_SIZE, TEXTURE_SIZE, TEXTURE_SIZE, TEXTURE_SIZE);
 
       if (!this.isHovered) {
