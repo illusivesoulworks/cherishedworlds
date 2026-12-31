@@ -24,7 +24,6 @@ import com.illusivesoulworks.cherishedworlds.mixin.core.AccessorWorldSelectionSc
 import com.mojang.datafixers.util.Pair;
 import java.util.List;
 import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.screens.worldselection.SelectWorldScreen;
 import net.minecraft.client.gui.screens.worldselection.WorldSelectionList;
@@ -123,7 +122,36 @@ public class FavoriteWorlds implements IFavoritesViewer<SelectWorldScreen> {
                   accessorWorldSelectionList.getCurrentlyDisplayedLevels();
 
               if (levelSummaries != null) {
+                String selectedId = null;
+                WorldSelectionList.Entry selected = selectionList.getSelected();
+
+                if (selected instanceof WorldSelectionList.WorldListEntry) {
+                  @SuppressWarnings("ConstantConditions") LevelSummary selectedSummary =
+                      ((AccessorWorldSelectionListEntry) selected).getWorldSummary();
+
+                  if (selectedSummary != null) {
+                    selectedId = selectedSummary.getLevelId();
+                  }
+                }
                 accessorWorldSelectionList.callFillLevels(filter, levelSummaries);
+                WorldSelectionList.Entry entryToSelect = null;
+
+                if (selectedId != null) {
+
+                  for (WorldSelectionList.Entry child : selectionList.children()) {
+
+                    if (child instanceof WorldSelectionList.WorldListEntry) {
+                      @SuppressWarnings("ConstantConditions") LevelSummary childSummary =
+                          ((AccessorWorldSelectionListEntry) child).getWorldSummary();
+
+                      if (childSummary != null && selectedId.equals(childSummary.getLevelId())) {
+                        entryToSelect = child;
+                        break;
+                      }
+                    }
+                  }
+                }
+                selectionList.setSelected(entryToSelect);
               }
               return;
             }
@@ -135,23 +163,7 @@ public class FavoriteWorlds implements IFavoritesViewer<SelectWorldScreen> {
 
   @Override
   public void clicked(SelectWorldScreen screen) {
-    AccessorWorldSelectionScreen accessor = (AccessorWorldSelectionScreen) screen;
-    WorldSelectionList selectionList = accessor.getList();
-
-    if (selectionList != null) {
-      WorldSelectionList.Entry entry = selectionList.getSelected();
-
-      if (entry instanceof WorldSelectionList.WorldListEntry) {
-        @SuppressWarnings("ConstantConditions") AccessorWorldSelectionListEntry entryAccessor =
-            (AccessorWorldSelectionListEntry) entry;
-        LevelSummary summary = entryAccessor.getWorldSummary();
-        Button deleteButton = accessor.getDeleteButton();
-
-        if (deleteButton != null && summary != null) {
-          deleteButton.active = !FavoritesList.contains(summary.getLevelId());
-        }
-      }
-    }
+    // NO-OP
   }
 
   @Override

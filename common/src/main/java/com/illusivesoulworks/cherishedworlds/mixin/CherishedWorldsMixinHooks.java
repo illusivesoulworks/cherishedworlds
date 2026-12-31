@@ -20,14 +20,11 @@ package com.illusivesoulworks.cherishedworlds.mixin;
 import com.illusivesoulworks.cherishedworlds.CherishedWorldsConstants;
 import com.illusivesoulworks.cherishedworlds.client.favorites.FavoritesList;
 import com.illusivesoulworks.cherishedworlds.mixin.core.AccessorServerSelectionListEntry;
-import com.illusivesoulworks.cherishedworlds.mixin.core.AccessorWorldSelectionListEntry;
-import com.illusivesoulworks.cherishedworlds.mixin.core.AccessorWorldSelectionScreen;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Locale;
-import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.multiplayer.JoinMultiplayerScreen;
 import net.minecraft.client.gui.screens.multiplayer.ServerSelectionList;
 import net.minecraft.client.gui.screens.worldselection.WorldSelectionList;
@@ -136,19 +133,10 @@ public class CherishedWorldsMixinHooks {
         entries.add(selectionList.new WorldListEntry(selectionList, level));
       }
     }
-    WorldSelectionList.Entry entry = selectionList.getSelected();
+  }
 
-    if (entry instanceof WorldSelectionList.WorldListEntry) {
-      @SuppressWarnings("ConstantConditions") AccessorWorldSelectionListEntry entryAccessor =
-          (AccessorWorldSelectionListEntry) entry;
-      LevelSummary summary = entryAccessor.getWorldSummary();
-      Button deleteButton =
-          ((AccessorWorldSelectionScreen) selectionList.getScreen()).getDeleteButton();
-
-      if (deleteButton != null && summary != null) {
-        deleteButton.active = !FavoritesList.contains(summary.getLevelId());
-      }
-    }
+  public static boolean canDelete(LevelSummary levelSummary) {
+    return !FavoritesList.contains(levelSummary.getLevelId());
   }
 
   private static boolean filterAccepts(String filter, LevelSummary level) {
