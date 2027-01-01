@@ -148,7 +148,7 @@ public class FavoriteWorlds implements IFavoritesViewer<SelectWorldScreen> {
         Button deleteButton = accessor.getDeleteButton();
 
         if (deleteButton != null && summary != null) {
-          deleteButton.active = !FavoritesList.contains(summary.getLevelId());
+          deleteButton.active = summary.canDelete();
         }
       }
     }

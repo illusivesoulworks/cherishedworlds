@@ -146,7 +146,7 @@ public class CherishedWorldsMixinHooks {
           ((AccessorWorldSelectionScreen) selectionList.getScreen()).getDeleteButton();
 
       if (deleteButton != null && summary != null) {
-        deleteButton.active = !FavoritesList.contains(summary.getLevelId());
+        deleteButton.active = summary.canDelete();
       }
     }
   }
