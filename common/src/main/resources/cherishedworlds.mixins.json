@@ -14,6 +14,7 @@
     "MixinCreateWorldScreen",
     "MixinEditServerScreen",
     "MixinJoinMultiplayerScreen",
+    "MixinLevelSummary",
     "MixinServerSelectionList",
     "MixinServerSelectionListEntry",
     "MixinWorldSelectionList"
